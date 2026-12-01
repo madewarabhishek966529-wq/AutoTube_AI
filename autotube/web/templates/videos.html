@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Videos - AutoTube AI{% endblock %}
+{% block content %}
+<h1>All Videos</h1>
+<table class="videos">
+    <thead>
+        <tr><th>ID</th><th>State</th><th>Title</th><th>Created</th><th>YouTube ID</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+        {% for v in videos %}
+        <tr>
+            <td>{{ v.id }}</td>
+            <td><span class="badge badge-{{ v.state|lower }}">{{ v.state }}</span></td>
+            <td><a href="/videos/{{ v.id }}">{{ v.title or '-' }}</a></td>
+            <td>{{ v.created_at }}</td>
+            <td>{{ v.youtube_video_id or '-' }}</td>
+            <td>
+                {% if v.state == 'AWAITING_REVIEW' %}
+                    <form hx-post="/videos/{{ v.id }}/approve" hx-target="this" hx-swap="outerHTML" style="display:inline">
+                        <button type="submit" class="btn btn-small">Approve</button>
+                    </form>
+                    <form hx-post="/videos/{{ v.id }}/reject" hx-target="this" hx-swap="outerHTML" style="display:inline">
+                        <button type="submit" class="btn btn-small btn-danger">Reject</button>
+                    </form>
+                {% elif v.state in ('FAILED', 'REJECTED') %}
+                    <form hx-post="/videos/{{ v.id }}/retry" hx-target="this" hx-swap="outerHTML" style="display:inline">
+                        <button type="submit" class="btn btn-small">Retry</button>
+                    </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

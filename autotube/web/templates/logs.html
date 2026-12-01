@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Logs - AutoTube AI{% endblock %}
+{% block content %}
+<h1>Logs</h1>
+<table class="logs">
+    <thead><tr><th>Time</th><th>Video ID</th><th>Stage</th><th>Level</th><th>Message</th></tr></thead>
+    <tbody>
+        {% for e in events %}
+        <tr>
+            <td>{{ e.at }}</td>
+            <td>{{ e.video_id or '-' }}</td>
+            <td>{{ e.stage }}</td>
+            <td>{{ e.level }}</td>
+            <td>{{ e.message }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

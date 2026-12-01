@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Settings - AutoTube AI{% endblock %}
+{% block content %}
+<h1>Settings</h1>
+<form method="post">
+    <label>Review Mode
+        <input type="checkbox" name="review_mode" value="on" {% if settings.review_mode %}checked{% endif %}>
+    </label>
+    <label>Daily Enabled
+        <input type="checkbox" name="daily_enabled" value="on" {% if settings.daily_enabled %}checked{% endif %}>
+    </label>
+    <label>Create Time
+        <input type="time" name="create_time" value="{{ settings.create_time }}">
+    </label>
+    <label>Publish Time
+        <input type="time" name="publish_time" value="{{ settings.publish_time }}">
+    </label>
+    <label>Niche
+        <input type="text" name="niche" value="{{ settings.niche }}">
+    </label>
+    <label>Language
+        <input type="text" name="language" value="{{ settings.language }}">
+    </label>
+    <button type="submit">Save</button>
+</form>
+<p><a href="/">Back to dashboard</a></p>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Video {{ video.id }} - AutoTube AI{% endblock %}
+{% block content %}
+<h1>Video {{ video.id }}</h1>
+<p><strong>State:</strong> <span class="badge badge-{{ video.state|lower }}">{{ video.state }}</span></p>
+<p><strong>Title:</strong> {{ video.title or '-' }}</p>
+<p><strong>Description:</strong> {{ video.description or '-' }}</p>
+<p><strong>Duration:</strong> {{ video.duration or '-' }}s</p>
+<p><strong>YouTube ID:</strong> {{ video.youtube_video_id or '-' }}</p>
+{% if video.youtube_video_id %}
+<p><a href="https://youtu.be/{{ video.youtube_video_id }}" target="_blank">Watch on YouTube</a></p>
+{% endif %}
+{% if video.file_path %}
+<video controls width="100%" src="/media/{{ video.id }}"></video>
+{% endif %}
+
+<h2>Script</h2>
+{% if script %}
+<pre>{{ script.script_json }}</pre>
+{% else %}
+<p>No script yet.</p>
+{% endif %}
+
+<h2>Assets</h2>
+<table>
+    <thead><tr><th>Kind</th><th>Path</th><th>Provider</th><th>License</th></tr></thead>
+    <tbody>
+        {% for a in assets %}
+        <tr><td>{{ a.kind }}</td><td>{{ a.path }}</td><td>{{ a.provider }}</td><td>{{ a.license }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<h2>Event Log</h2>
+<table class="events">
+    <thead><tr><th>Time</th><th>Stage</th><th>Level</th><th>Message</th></tr></thead>
+    <tbody>
+        {% for e in events %}
+        <tr><td>{{ e.at }}</td><td>{{ e.stage }}</td><td>{{ e.level }}</td><td>{{ e.message }}</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

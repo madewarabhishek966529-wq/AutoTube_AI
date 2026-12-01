@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Login - AutoTube AI{% endblock %}
+{% block content %}
+<div class="login-card">
+    <h2>Login</h2>
+    {% if error %}
+    <div class="error">{{ error }}</div>
+    {% endif %}
+    <form method="post">
+        <label>Password</label>
+        <input type="password" name="password" required>
+        <button type="submit">Sign in</button>
+    </form>
+</div>
+{% endblock %}

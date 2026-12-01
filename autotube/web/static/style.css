@@ -1,0 +1,32 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f5f5f7; color: #111; }
+nav { display: flex; justify-content: space-between; align-items: center; padding: 1rem 2rem; background: #111; color: #fff; }
+.nav-brand { font-weight: 700; font-size: 1.25rem; }
+.nav-links a { color: #fff; margin-left: 1.5rem; text-decoration: none; }
+.nav-links a:hover { text-decoration: underline; }
+.container { max-width: 1000px; margin: 0 auto; padding: 1rem; }
+h1 { margin-top: 0; }
+table { width: 100%; border-collapse: collapse; margin: 1rem 0; background: #fff; }
+th, td { border: 1px solid #ddd; padding: 0.5rem 0.75rem; text-align: left; }
+th { background: #eee; }
+.badge { display: inline-block; padding: 0.15rem 0.5rem; border-radius: 0.4rem; font-size: 0.85rem; }
+.badge-published { background: #d4edda; color: #155724; }
+.badge-awaiting_review { background: #fff3cd; color: #856404; }
+.badge-failed { background: #f8d7da; color: #721c24; }
+.badge-rejected { background: #e2e3e5; color: #383d41; }
+.badge-uploading, .badge-rendered, .badge-validated { background: #cce5ff; color: #004085; }
+.badge-topic_selected, .badge-script_ready, .badge-voice_ready, .badge-captions_ready, .badge-visuals_ready { background: #e2e3e5; color: #383d41; }
+.status-card { background: #fff; border: 1px solid #ddd; padding: 1rem; margin-bottom: 1rem; border-radius: 0.5rem; }
+.login-card { max-width: 320px; margin: 4rem auto; background: #fff; padding: 2rem; border: 1px solid #ddd; border-radius: 0.5rem; }
+.login-card h2 { margin-top: 0; }
+.login-card input { width: 100%; padding: 0.6rem; margin: 0.5rem 0 1rem 0; border: 1px solid #ccc; border-radius: 0.4rem; }
+.login-card button { width: 100%; padding: 0.6rem; background: #111; color: #fff; border: none; border-radius: 0.4rem; cursor: pointer; }
+.error { color: #d00; margin-bottom: 1rem; }
+form label { display: block; margin: 0.75rem 0 0.25rem 0; font-weight: 600; }
+form input[type="text"], form input[type="time"], form input[type="password"] { width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 0.4rem; }
+form button { margin-top: 1rem; padding: 0.6rem 1.2rem; background: #111; color: #fff; border: none; border-radius: 0.4rem; cursor: pointer; }
+.btn { padding: 0.25rem 0.6rem; border: none; border-radius: 0.3rem; cursor: pointer; font-size: 0.85rem; }
+.btn-small { padding: 0.15rem 0.4rem; }
+.btn-danger { background: #dc3545; color: #fff; }
+video { margin: 1rem 0; background: #000; }
+pre { background: #f4f4f4; padding: 1rem; border-radius: 0.4rem; overflow: auto; }
